@@ -22,6 +22,7 @@ ini_set('log_errors', 1);
 // Load environment variables
 require_once __DIR__ . '/load-env.php';
 
+<<<<<<< HEAD
 // Load API key from environment variable - REQUIRED
 if (!getenv('GEMINI_API_KEY')) {
     ob_clean();
@@ -33,12 +34,17 @@ if (!getenv('GEMINI_API_KEY')) {
     exit;
 }
 $GEMINI_API_KEY = getenv('GEMINI_API_KEY');
+=======
+// Load API key from environment variable
+$GEMINI_API_KEY = getenv('GEMINI_API_KEY') ?: 'AIzaSyAMZbtnPKhzJSjoB3kxz7xRP57qwZgDWSc';
+>>>>>>> 3513087ee6f78fb5965c44e83ec6cf2a80b32454
 
 // Database connection with error handling
 try {
     if (file_exists('db_connection.php')) {
         require_once 'db_connection.php';
     } else {
+<<<<<<< HEAD
         // Fallback: Create database connection manually using environment variables - REQUIRED
         if (!getenv('LEGACY_DB_HOST') || !getenv('LEGACY_DB_NAME') || !getenv('LEGACY_DB_USER') || !getenv('LEGACY_DB_PASS')) {
             ob_clean();
@@ -53,6 +59,13 @@ try {
         $dbname = getenv('LEGACY_DB_NAME');
         $username = getenv('LEGACY_DB_USER');
         $password = getenv('LEGACY_DB_PASS');
+=======
+        // Fallback: Create database connection manually using environment variables
+        $host = getenv('LEGACY_DB_HOST') ?: 'mathtry-db.c9aqi8mg6z1y.ap-southeast-2.rds.amazonaws.com';
+        $dbname = getenv('LEGACY_DB_NAME') ?: 'mathease_database';
+        $username = getenv('LEGACY_DB_USER') ?: 'admin';
+        $password = getenv('LEGACY_DB_PASS') ?: 'mathtry123';
+>>>>>>> 3513087ee6f78fb5965c44e83ec6cf2a80b32454
         
         $pdo = new PDO("mysql:host=$host;dbname=$dbname;charset=utf8mb4", $username, $password);
         $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);

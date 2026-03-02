@@ -62,6 +62,7 @@ try {
 // Load environment variables
 require_once __DIR__ . '/load-env.php';
 
+<<<<<<< HEAD
 // Groq API Configuration - REQUIRED from .env file
 if (!getenv('GROQ_API_KEY') || !getenv('GROQ_API_URL')) {
     ob_clean();
@@ -75,6 +76,14 @@ if (!getenv('GROQ_API_KEY') || !getenv('GROQ_API_URL')) {
 }
 $GROQ_API_KEY = getenv('GROQ_API_KEY');
 $GROQ_API_URL = getenv('GROQ_API_URL');
+=======
+// Groq API Configuration - loaded from .env file
+$groq_api_key = getenv('GROQ_API_KEY');
+if (!$groq_api_key) {
+    die("GROQ_API_KEY not set in environment.");
+}
+$GROQ_API_URL = getenv('GROQ_API_URL') ?: 'https://api.groq.com/openai/v1/chat/completions';
+>>>>>>> 3513087ee6f78fb5965c44e83ec6cf2a80b32454
 
 $user_id = $_SESSION['user_id'];
 // Use user_id for quiz_attempts (session student_id is student number string; quiz_attempts.student_id stores user id)

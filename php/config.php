@@ -2,6 +2,7 @@
 // Load environment variables
 require_once __DIR__ . '/load-env.php';
 
+<<<<<<< HEAD
 // Database configuration for MathEase - REQUIRED from .env file
 if (!getenv('DB_HOST') || !getenv('DB_USER') || !getenv('DB_PASS') || !getenv('DB_NAME')) {
     die("ERROR: Database configuration missing. Please check your .env file and ensure DB_HOST, DB_USER, DB_PASS, and DB_NAME are set.");
@@ -10,6 +11,13 @@ define('DB_HOST', getenv('DB_HOST'));
 define('DB_USER', getenv('DB_USER'));
 define('DB_PASS', getenv('DB_PASS'));
 define('DB_NAME', getenv('DB_NAME'));
+=======
+// Database configuration for MathEase
+define('DB_HOST', getenv('DB_HOST') ?: 'mathease-db.crqqmwqm0c6s.ap-southeast-2.rds.amazonaws.com');
+define('DB_USER', getenv('DB_USER') ?: 'admin');
+define('DB_PASS', getenv('DB_PASS') ?: 'mathease123');
+define('DB_NAME', getenv('DB_NAME') ?: 'mathease_database3');
+>>>>>>> 3513087ee6f78fb5965c44e83ec6cf2a80b32454
 
 // Create database connection
 try {
@@ -53,6 +61,7 @@ function generate_token() {
  * Recommended: use Gmail SMTP with an App Password (if using Gmail accounts).
  * Install PHPMailer via Composer for best results: composer require phpmailer/phpmailer
  */
+<<<<<<< HEAD
 // Email configuration - REQUIRED from .env file
 if (!getenv('MAIL_HOST') || !getenv('MAIL_USERNAME') || !getenv('MAIL_PASSWORD') || !getenv('MAIL_PORT') || !getenv('MAIL_FROM')) {
     die("ERROR: Email configuration missing. Please check your .env file and ensure MAIL_HOST, MAIL_USERNAME, MAIL_PASSWORD, MAIL_PORT, and MAIL_FROM are set.");
@@ -62,6 +71,14 @@ define('MAIL_USERNAME', getenv('MAIL_USERNAME'));
 define('MAIL_PASSWORD', getenv('MAIL_PASSWORD'));
 define('MAIL_PORT', getenv('MAIL_PORT'));
 define('MAIL_FROM', getenv('MAIL_FROM'));
+=======
+// Email configuration - loaded from .env file
+define('MAIL_HOST', getenv('MAIL_HOST') ?: 'smtp.gmail.com');
+define('MAIL_USERNAME', getenv('MAIL_USERNAME') ?: 'matheasenc2025@gmail.com');
+define('MAIL_PASSWORD', getenv('MAIL_PASSWORD') ?: 'yqgnedvxjmqubfvx');
+define('MAIL_PORT', getenv('MAIL_PORT') ?: 465);
+define('MAIL_FROM', getenv('MAIL_FROM') ?: 'matheasenc2025@gmail.com');
+>>>>>>> 3513087ee6f78fb5965c44e83ec6cf2a80b32454
 define('MAIL_FROM_NAME', getenv('MAIL_FROM_NAME') ?: 'MathEase');
 /**
  * send_email - Simple and working Gmail email delivery

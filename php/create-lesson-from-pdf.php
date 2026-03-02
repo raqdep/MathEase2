@@ -22,6 +22,7 @@ if (!isset($_SESSION['teacher_id']) || !isset($_SESSION['user_type']) || $_SESSI
 // Load environment variables
 require_once __DIR__ . '/load-env.php';
 
+<<<<<<< HEAD
 // Groq API Key - REQUIRED from .env file
 if (!getenv('GROQ_API_KEY') || !getenv('GROQ_API_URL')) {
     ob_clean();
@@ -36,6 +37,14 @@ if (!getenv('GROQ_API_KEY') || !getenv('GROQ_API_URL')) {
 }
 $groq_api_key = getenv('GROQ_API_KEY');
 $groq_api_url = getenv('GROQ_API_URL');
+=======
+// Groq API Key - loaded from .env file
+$groq_api_key = getenv('GROQ_API_KEY');
+if (!$groq_api_key) {
+    die("GROQ_API_KEY not set in environment.");
+}
+$groq_api_url = getenv('GROQ_API_URL') ?: 'https://api.groq.com/openai/v1/chat/completions';
+>>>>>>> 3513087ee6f78fb5965c44e83ec6cf2a80b32454
 
 // Handle file upload
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
